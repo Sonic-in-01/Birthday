@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday 💚</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to top right, #145214, #1b5e20);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: white;
+      text-align: center;
+    }
+
+    section {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100vh;
+      padding: 20px;
+    }
+    section.active {
+      display: flex;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-shadow: 0 0 25px #00ff99;
+      margin-bottom: 20px;
+      animation: glowText 2s ease-in-out infinite alternate;
+    }
+    @keyframes glowText {
+      from {text-shadow: 0 0 10px #00ff99;}
+      to {text-shadow: 0 0 30px #00ffaa;}
+    }
+
+    .btn {
+      background: #00ff99;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1.3rem;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 20px;
+      color: #003300;
+      transition: 0.3s;
+      box-shadow: 0 0 20px #00ff99;
+    }
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      width: 40px;
+      height: 55px;
+      border-radius: 50% 50% 45% 45%;
+      animation: float 10s linear infinite;
+      z-index: 0;
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      width: 2px;
+      height: 50px;
+      background: white;
+      top: 55px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    @keyframes float {
+      0% {transform: translateY(100vh);} 
+      100% {transform: translateY(-120vh);} 
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: #00ff99;
+      font-size: 20px;
+      animation: floatHearts 6s linear infinite;
+      opacity: 0.8;
+    }
+    @keyframes floatHearts {
+      0% {transform: translateY(100vh) scale(0.5);} 
+      100% {transform: translateY(-120vh) scale(1.2);} 
+    }
+
+    /* Cake */
+    .cake {
+      position: relative;
+      width: 300px;
+      height: 160px;
+      background: linear-gradient(180deg, #ffd399, #ffb74d);
+      border-radius: 0 0 30px 30px;
+      box-shadow: inset 0 -10px rgba(230,81,0,0.6), 0 10px 30px rgba(0,0,0,0.3);
+      margin-bottom: 40px;
+      z-index: 2;
+    }
+    .layer {
+      position: absolute;
+      width: 300px;
+      height: 55px;
+      background: linear-gradient(180deg,#fff0da,#ffe0b2);
+      top: -55px;
+      border-radius: 14px;
+      box-shadow: inset 0 -6px rgba(239,108,0,0.6);
+    }
+    .candle {
+      position: absolute;
+      width: 18px;
+      height: 50px;
+      background: linear-gradient(#fff9c4,#fff176);
+      top: -100px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .flame {
+      width: 16px;
+      height: 26px;
+      background: radial-gradient(circle, #fff176, #ffeb3b, #ff9800, #f44336);
+      border-radius: 50%;
+      margin-top: -22px;
+      animation: flicker 0.28s infinite alternate;
+      box-shadow: 0 0 18px rgba(255,140,0,0.9);
+    }
+    @keyframes flicker {
+      from {transform: scale(1);} 
+      to {transform: scale(1.15);} 
+    }
+
+    .cake-msg {
+      font-size: 1.8rem;
+      margin-bottom: 150px;
+      text-shadow: 0 0 15px #ff4081, 0 0 25px #ff80ab;
+      animation: bounceIn 2s ease-in-out infinite alternate;
+      z-index: 2;
+    }
+    @keyframes bounceIn {
+      0% { transform: translateY(-20px); opacity: 0.6; }
+      50% { transform: translateY(0px); opacity: 1; }
+      100% { transform: translateY(-10px); opacity: 0.8; }
+    }
+
+    /* Note Page */
+    .note-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      padding: 28px;
+      border-radius: 20px;
+      max-width: 720px;
+      box-shadow: 0 0 40px rgba(0,255,153,0.12), inset 0 0 12px rgba(0,0,0,0.2);
+      font-size: 1.35rem;
+      line-height: 1.8;
+      color: #eaffea;
+      text-shadow: 0 0 10px rgba(0,255,153,0.08);
+      display: none;
+      white-space: pre-wrap;
+      border: 2px solid rgba(0,255,153,0.18);
+      transform: scale(0.98);
+      opacity: 0;
+    }
+    .note-card.show {
+      animation: revealNote 0.9s forwards;
+    }
+    @keyframes revealNote {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .typing {
+      border-right: 2px solid rgba(0,255,153,0.7);
+      white-space: pre-wrap;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: Greeting -->
+  <section id="page1" class="active">
+    <h1>🎉 Happy Birthday My Madam Ji 💚</h1>
+    <p>May your day be filled with love, laughter & magic ✨</p>
+    <button class="btn" onclick="nextPage(2)">Next 🎂</button>
+  </section>
+
+  <!-- PAGE 2: Cake -->
+  <section id="page2">
+    <h2 class="cake-msg">✨ Make a Wish & Blow the Candles Madam Ji🎂</h2>
+    <div class="cake" onclick="blowCandles()">
+      <div class="layer"></div>
+      <!-- 6 candles placed across cake for a fuller look -->
+      <div class="candle" style="left:30px;"><div class="flame"></div></div>
+      <div class="candle" style="left:88px;"><div class="flame"></div></div>
+      <div class="candle" style="left:148px;"><div class="flame"></div></div>
+      <div class="candle" style="left:208px;"><div class="flame"></div></div>
+      <div class="candle" style="left:58px;"><div class="flame"></div></div>
+      <div class="candle" style="left:178px;"><div class="flame"></div></div>
+    </div>
+    <p>Click the cake to blow out the candles 💨</p>
+  </section>
+
+  <!-- PAGE 3: Note + Video -->
+  <section id="page3">
+    <div class="note-card" id="note"></div>
+    <button class="btn" id="videoBtn" style="display:none; margin-top:22px;" onclick="playVideo()">▶ Play Video</button>
+  </section>
+
+  <script>
+    // Switch pages
+    function nextPage(num) {
+      document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+      document.getElementById("page" + num).classList.add("active");
+    }
+
+    // Balloons floating
+    for (let i = 0; i < 16; i++) {
+      let b = document.createElement("div");
+      b.classList.add("balloon");
+      b.style.left = Math.random() * 100 + "vw";
+      b.style.top = Math.random() * 80 + "vh";
+      b.style.background = ["#ff4d6d","#ffa500","#00cfff","#a020f0","#00cc44"][Math.floor(Math.random()*5)];
+      b.style.animationDuration = (6 + Math.random()*6) + "s";
+      b.style.opacity = 0.95;
+      document.body.appendChild(b);
+    }
+
+    // Floating hearts
+    for (let i = 0; i < 22; i++) {
+      let h = document.createElement("div");
+      h.classList.add("heart");
+      h.innerHTML = "💚";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = (14 + Math.random()*26) + "px";
+      h.style.animationDuration = (5 + Math.random()*6) + "s";
+      h.style.top = Math.random() * 80 + "vh";
+      document.body.appendChild(h);
+    }
+
+    // Blow candles (fade out flames, show confetti & note)
+    function blowCandles() {
+      // animate flames fading
+      document.querySelectorAll('.flame').forEach((f, i) => {
+        f.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        f.style.opacity = '0';
+        f.style.transform = 'scale(0.3) translateY(-10px)';
+      });
+
+      // small sparkle burst
+      setTimeout(() => {
+        createSparklers();
+      }, 400);
+
+      setTimeout(() => {
+        nextPage(3);
+        showNote();
+      }, 1000);
+    }
+
+    // sparklers effect
+    function createSparklers() {
+      for (let i = 0; i < 18; i++) {
+        const s = document.createElement('div');
+        s.style.position = 'absolute';
+        s.style.width = '6px';
+        s.style.height = '6px';
+        s.style.background = '#fff8c6';
+        s.style.borderRadius = '50%';
+        s.style.left = (50 + Math.random()*40 - 20) + '%';
+        s.style.top = (40 + Math.random()*20 - 10) + '%';
+        s.style.opacity = '1';
+        s.style.transform = 'translateY(0)';
+        s.style.transition = 'all 900ms ease-out';
+        document.body.appendChild(s);
+        setTimeout(() => {
+          s.style.transform = 'translateY(-140px) scale(1.4)';
+          s.style.opacity = '0';
+        }, 30 + Math.random()*200);
+        setTimeout(() => s.remove(), 1200);
+      }
+    }
+
+    // The note text (your requested message)
+    const message = `💌 My Note for You\n\nHappy Birthday 🎂✨ to the most special person in my life.\nOn this beautiful day, I just want to see you happy, smiling, and surrounded by love 💚.\n\nI also want to say sorry 🙏 for whatever happened in the past. I never wanted to hurt you. Every time you blocked me, it really hurt me deeply 💔… because I truly care for you.\n\nPlease… don’t push me away anymore 😞. You mean a lot to me, and all I wish is to share your happiness and be by your side 💚.\n\nSo today, on your birthday, I’m not just wishing you joy — I’m also wishing for a chance to make things right between us 🌹.\n\n✨ Stay blessed, keep smiling, and please… unblock me 💕`;
+
+    // Show note with typing effect
+    function showNote() {
+      const note = document.getElementById('note');
+      note.classList.add('show');
+      note.style.display = 'block';
+      let i = 0;
+      function type() {
+        if (i < message.length) {
+          note.innerText = message.substring(0, i + 1);
+          i++;
+          setTimeout(type, 24);
+        } else {
+          document.getElementById('videoBtn').style.display = 'inline-block';
+        }
+      }
+      type();
+    }
+
+
+  
+  </script>
+</body>
+</html>
